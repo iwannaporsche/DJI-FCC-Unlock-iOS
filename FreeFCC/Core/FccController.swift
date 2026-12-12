@@ -596,7 +596,7 @@ final class FccController {
         let timer = DispatchSource.makeTimerSource(queue: engineQueue)
         let interval = Double(profile.repeatIntervalMs) / 1000
         timer.schedule(deadline: .now() + interval, repeating: interval)
-        timer.setEventHandler { [weak self] in
+        timer.setEventHandler { @Sendable [weak self] in
             self?.repeatTick(profile: profile)
         }
         timer.resume()
